@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FCIT Activities - @ViewData["Title"]</title>
+    <script type="importmap"></script>
+    <link href="~/css/style.css" rel="stylesheet" />
+    <script src="~/js/script.js"></script>
+</head>
+
+<body>
+    @{
+        string homeClass = "";
+        string loginClass = "";
+        string signUpClass = "";
+        string aboutClass = "";
+        string contactClass = "";
+        string activitiesClass = "";
+
+        if (ViewData["Title"] != null)
+        {
+            string title = ViewData["Title"].ToString();
+
+            if (title == "Home") { homeClass = "active"; }
+            if (title == "Login") { loginClass = "active"; }
+            if (title == "Sign Up") { signUpClass = "active"; }
+            if (title == "About Us") { aboutClass = "active"; }
+            if (title == "Contact Us") { contactClass = "active"; }
+            if (title == "Activities") { activitiesClass = "active"; }
+        }
+    }
+
+    <!-- ===== Header with project logo ===== -->
+    <header class="site-header" id="top">
+
+        <img alt="FCIT Student Activities logo"
+             class="logo"
+             height="120"
+             src="~/images/fcit.jpg"
+             usemap="#logomap"
+             width="120" />
+
+        <map name="logomap">
+            <area alt="About Us"
+                  coords="0,0,120,120"
+                  href="@Url.Action("About", "Home")"
+                  shape="rect" />
+        </map>
+
+        <h1>FCIT Student Activities Portal</h1>
+        <p>Faculty of Computing and Information Technology - King Abdulaziz University</p>
+
+    </header>
+
+    <!-- ===== Navigation menu ===== -->
+    <nav class="main-nav">
+        <a class="@homeClass" asp-controller="Home" asp-action="Index">Home</a>
+        <a class="@loginClass" asp-controller="Home" asp-action="Login">Login</a>
+        <a class="@signUpClass" asp-controller="Home" asp-action="SignUp">Sign Up</a>
+        <a class="@aboutClass" asp-controller="Home" asp-action="About">About Us</a>
+        <a class="@contactClass" asp-controller="Home" asp-action="Contact">Contact Us</a>
+        <a class="@activitiesClass" asp-controller="Activities" asp-action="Index">Activities</a>
+    </nav>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="site-footer">
+        <p><strong>FCIT Student Activities Portal</strong></p>
+        <p>Developed by Osama Al-Jabri and Ahmed Alotaibi.</p>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

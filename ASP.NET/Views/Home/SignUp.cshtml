@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "Sign Up";
+}
+
+<!-- ===== Sign Up box ===== -->
+<section class="box form-box wide-box">
+
+    <h2>Sign Up</h2>
+
+    <p>Submit your club registration request to FCIT Student Activities Portal.</p>
+
+    @{
+        // Club saved in the cookie (kept for 15 days)
+        string savedClub = "";
+        if (ViewData["SavedClub"] != null) { savedClub = ViewData["SavedClub"].ToString(); }
+        if (savedClub == "coding") { savedClub = "Coding Club"; }
+        if (savedClub == "cyber") { savedClub = "Cybersecurity Club"; }
+        if (savedClub == "ai") { savedClub = "AI Club"; }
+
+        // Club saved in the session (only for this visit)
+        string sessionClub = "";
+        if (ViewData["SessionClub"] != null) { sessionClub = ViewData["SessionClub"].ToString(); }
+        if (sessionClub == "coding") { sessionClub = "Coding Club"; }
+        if (sessionClub == "cyber") { sessionClub = "Cybersecurity Club"; }
+        if (sessionClub == "ai") { sessionClub = "AI Club"; }
+    }
+
+    @if (sessionClub != "")
+    {
+        <p class="hint">You already sent a request for the @sessionClub during this visit.</p>
+    }
+    else if (savedClub != "")
+    {
+        <p class="hint">Welcome back! Your preferred club is the @savedClub.</p>
+    }
+
+    <form asp-controller="Home"
+          asp-action="SignUp"
+          method="post"
+          onsubmit="return checkSignup()">
+
+        <label for="email">Email</label><br />
+
+        <input class="field"
+               id="email"
+               name="email"
+               placeholder="example@email.com"
+               type="email"
+               required /><br />
+
+        <label for="club">Preferred Club</label><br />
+
+        <select class="field" id="club" name="club">
+            <option value="">-- Select a club --</option>
+            <option value="coding">Coding Club</option>
+            <option value="cyber">Cybersecurity Club</option>
+            <option value="ai">AI Club</option>
+        </select><br />
+
+        <label for="password">Password</label><br />
+
+        <input class="field"
+               id="password"
+               name="password"
+               type="password"
+               minlength="8"
+               required /><br />
+
+        <p class="hint">
+            Use at least 8 characters with an uppercase letter,
+            lowercase letter, number, and symbol.
+        </p>
+
+        <label for="confirmPassword">Confirm Password</label><br />
+
+        <input class="field"
+               id="confirmPassword"
+               name="confirmPassword"
+               type="password"
+               minlength="8"
+               required /><br />
+
+        <input class="button" type="submit" value="Submit" />
+
+        <input class="button gray-button"
+               type="reset"
+               value="Reset" />
+
+    </form>
+
+    @if (ViewData["FormMessage"] != null)
+    {
+        <p>@ViewData["FormMessage"]</p>
+    }
+
+    <p>
+        Already have an account?
+        <a asp-controller="Home" asp-action="Login">Login</a>
+    </p>
+
+    <p>
+        <a asp-controller="Home" asp-action="Index">Back to Home</a>
+    </p>
+
+</section>

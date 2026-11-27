@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<!-- ===== Login box ===== -->
+<section class="box form-box">
+    <h2>Login</h2>
+
+    <!-- When the form is valid, it goes to the Home page -->
+    <form asp-controller="Home"
+          asp-action="Index"
+          method="post"
+          onsubmit="return checkLogin()">
+
+        <label for="username">Email / Username</label><br />
+        <input class="field" id="username" name="username" type="text" /><br />
+
+        <label for="password">Password</label><br />
+        <input class="field" id="password" type="password" /><br />
+
+        <label for="userType">User Type</label><br />
+        <select class="field" id="userType" name="userType">
+            <option value="">-- Select user type --</option>
+            <option value="student">Student</option>
+            <option value="instructor">Instructor</option>
+            <option value="visitor">Visitor</option>
+        </select><br />
+
+        <input class="button" type="submit" value="Login" />
+        <input class="button gray-button" type="reset" value="Reset" />
+    </form>
+
+    <p>
+        Don't have an account?
+        <a asp-controller="Home" asp-action="SignUp">Sign Up</a>
+    </p>
+
+    <p>
+        <a asp-controller="Home" asp-action="Index">Back to Home</a>
+    </p>
+</section>
