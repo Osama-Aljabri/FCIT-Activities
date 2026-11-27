@@ -1,0 +1,34 @@
+@model FCITActivities.Models.Activity
+@{
+    ViewData["Title"] = "Activities";
+}
+
+<section class="box form-box wide-box">
+    <h2>Add Activity</h2>
+
+    <form asp-action="Create" method="post">
+        <div asp-validation-summary="ModelOnly"></div>
+
+        <label asp-for="Title">Activity Title</label><br />
+        <input asp-for="Title" class="field" required /><br />
+
+        <label asp-for="Day">Activity Date</label><br />
+        <input asp-for="Day" type="date" class="field" required /><br />
+
+        <label asp-for="Time">Time</label><br />
+        <input asp-for="Time" type="time" class="field" required /><br />
+
+        <label asp-for="Location">Location</label><br />
+        <select asp-for="Location" class="field" required>
+            <option value="">-- Select a location --</option>
+            <option value="Lab 1">Lab 1</option>
+            <option value="Lab 2">Lab 2</option>
+            <option value="Lab 3">Lab 3</option>
+            <option value="Room 204">Room 204</option>
+        </select><br />
+
+        <input class="button" type="submit" value="Save Activity" />
+    </form>
+
+    <p><a asp-action="Index">Back to Activities</a></p>
+</section>

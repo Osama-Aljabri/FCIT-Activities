@@ -1,0 +1,16 @@
+@model FCITActivities.Models.Activity
+@{
+    ViewData["Title"] = "Activities";
+}
+
+<section class="box">
+    <h2>Activity Details</h2>
+
+    <p><strong>Activity:</strong> @Model.Title</p>
+    <p><strong>Date:</strong> @Model.Day</p>
+    <p><strong>Time:</strong> @Model.Time</p>
+    <p><strong>Location:</strong> @Model.Location</p>
+
+    <p><a asp-action="Edit" asp-route-id="@Model.Id">Edit this activity</a></p>
+    <p><a asp-action="Index">Back to Activities</a></p>
+</section>

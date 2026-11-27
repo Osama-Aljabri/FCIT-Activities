@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Activities";
+}
+
+<section class="box form-box wide-box">
+    <h2>Search for an Activity</h2>
+
+    <form asp-action="ShowSearchFormResult" method="get">
+        <label for="SearchActivity">Activity Title</label><br />
+        <input name="SearchActivity" id="SearchActivity" class="field" /><br />
+        <input class="button" type="submit" value="Search" />
+    </form>
+
+    <p><a asp-action="Index">Back to All Activities</a></p>
+</section>

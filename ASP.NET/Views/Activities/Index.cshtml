@@ -1,0 +1,45 @@
+@model IEnumerable<FCITActivities.Models.Activity>
+@{
+    ViewData["Title"] = "Activities";
+}
+
+<section class="box">
+    <h2>FCIT Student Activities</h2>
+    <p>Explore, add, and manage FCIT student activities.</p>
+
+    <p>
+        <a class="button" asp-action="Create">Add Activity</a>
+        <a class="button" asp-action="SearchForm">Search Activities</a>
+    </p>
+
+    <table>
+        <caption>Saved FCIT activities</caption>
+        <thead>
+            <tr>
+                <th>Activity</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Location</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Title</td>
+                    <td>@item.Day</td>
+                    <td>@item.Time</td>
+                    <td>@item.Location</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p><a asp-controller="Home" asp-action="Index">Back to Home</a></p>
+</section>

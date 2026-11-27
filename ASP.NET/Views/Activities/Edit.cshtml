@@ -1,0 +1,56 @@
+@model FCITActivities.Models.Activity
+@{
+    ViewData["Title"] = "Activities";
+}
+
+<section class="box form-box wide-box">
+    <h2>Edit Activity</h2>
+
+    <form asp-action="Edit" method="post">
+        <div asp-validation-summary="ModelOnly"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <label asp-for="Title">Activity Title</label><br />
+        <input asp-for="Title" class="field" required /><br />
+
+        <label asp-for="Day">Activity Date</label><br />
+        <input asp-for="Day" type="date" class="field" required /><br />
+        @if (Model.Day.Length != 10)
+        {
+            <p class="hint">Currently saved date: @Model.Day (please choose a date)</p>
+        }
+
+        <label asp-for="Time">Time</label><br />
+        <input asp-for="Time" type="time" class="field" required /><br />
+        @if (Model.Time.Length != 5)
+        {
+            <p class="hint">Currently saved time: @Model.Time (please choose a time)</p>
+        }
+
+        <label asp-for="Location">Location</label><br />
+        <select asp-for="Location" class="field" required>
+            <option value="">-- Select a location --</option>
+            <option value="Lab 1">Lab 1</option>
+            <option value="Lab 2">Lab 2</option>
+            <option value="Lab 3">Lab 3</option>
+            <option value="Room 204">Room 204</option>
+            @{
+                // Keep an old location that is not in the list, so it is not lost.
+                bool inList = false;
+                if (Model.Location == "Lab 1") { inList = true; }
+                if (Model.Location == "Lab 2") { inList = true; }
+                if (Model.Location == "Lab 3") { inList = true; }
+                if (Model.Location == "Room 204") { inList = true; }
+                if (Model.Location == "") { inList = true; }
+            }
+            @if (inList == false)
+            {
+                <option value="@Model.Location">@Model.Location</option>
+            }
+        </select><br />
+
+        <input class="button" type="submit" value="Save Changes" />
+    </form>
+
+    <p><a asp-action="Index">Back to Activities</a></p>
+</section>
